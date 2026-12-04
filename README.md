@@ -10,6 +10,14 @@ This repository is the **source of truth**: every Grafana instance that points h
 | `main` | What Grafana instances consume. Updated only by a PR `develop` → `main`. |
 | `develop` | Default branch, integration. `feature/*`, `fix/*`, `chore/*` branch from it and merge back via PR. |
 
+Rules:
+
+- No direct push to `develop` or `main`: every change goes through a pull request.
+- PRs to `develop` must be approved by a code owner (see [`CODEOWNERS`](CODEOWNERS)).
+- `main` accepts PRs only from `develop` (enforced by the `source-branch` CI job).
+
+Repository admins can bypass these protections (needed while the only code owner cannot approve their own PRs): don't.
+
 Changes flow one way only, `develop` → `main`: `main` is never edited directly and never merged back.
 Merge the `develop` → `main` PR with **Create a merge commit**, not squash,
 otherwise the next `develop` → `main` PR shows already released changes again.

@@ -7,6 +7,16 @@ on:
     branches: [main, develop]
 
 jobs:
+  source-branch:
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: main accepts PRs only from develop
+        env:
+          HEAD_REF: ${{ github.head_ref }} # via env: branch names are untrusted input
+        run: |
+          [ "$HEAD_REF" = "develop" ] || { echo "::error::PRs to main must come from develop, not $HEAD_REF"; exit 1; }
+
   dashboards:
     runs-on: ubuntu-latest
     steps:
