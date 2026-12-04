@@ -26,7 +26,8 @@ dashboards/
 ```
 
 Each subfolder becomes a Grafana folder. Every subfolder must contain a `_folder.json` with a stable folder UID
-(`metadata.name`, never change it) and the folder title shown in Grafana (`spec.title`). Adding, moving or renaming dashboards needs no change in the `commons` chart.
+(`metadata.name`, never change it) and the folder title shown in Grafana (`spec.title`), plus a `README.md`
+that Grafana shows in the folder's README tab. Adding, moving or renaming dashboards needs no change in the `commons` chart.
 
 Alert rules still live in the `commons` chart of [smeup/helm-charts](https://github.com/smeup/helm-charts)
 (`charts/commons/alerts/`), because Git Sync supports only dashboards and folders for now.
